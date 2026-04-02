@@ -1,0 +1,24 @@
+{
+  "records": [
+    {
+      "id": "1775133264567",
+      "createdAt": "2026-04-02T21:34:24+09:00",
+      "amount": 500,
+      "photoUrl": null,
+      "targetMonthLabel": "2026年4月分",
+      "targetMonthStart": "2026-03-20",
+      "targetMonthEnd": "2026-04-19",
+      "updatedAt": "2026-04-02T21:34:24+09:00"
+    },
+    {
+      "id": "1775133272587",
+      "createdAt": "2026-04-02T21:34:32+09:00",
+      "amount": 1000,
+      "photoUrl": null,
+      "targetMonthLabel": "2026年4月分",
+      "targetMonthStart": "2026-03-20",
+      "targetMonthEnd": "2026-04-19",
+      "updatedAt": "2026-04-02T21:34:32+09:00"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>食費計算ツール</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ホーム画面 -->
+    <div id="screen-home" class="screen active">
+        <header>
+            <h1>食費計算ツール</h1>
+        </header>
+        <div class="content">
+            <div class="card current-month">
+                <div class="label">対象月</div>
+                <h2 id="home-month-label">--年--月分</h2>
+                <div class="total" id="home-total">¥0</div>
+            </div>
+
+            <div class="actions">
+                <button id="btn-show-add" class="btn primary btn-large">＋ 追加する</button>
+                <button id="btn-show-month-list" class="btn secondary">月一覧</button>
+            </div>
+
+            <div class="recent-list">
+                <div class="list-header">最近の記録</div>
+                <ul id="home-recent-ul" class="record-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 月一覧画面 -->
+    <div id="screen-month-list" class="screen">
+        <header>
+            <button class="btn back-btn" onclick="showScreen('home')">戻る</button>
+            <h1>月一覧</h1>
+        </header>
+        <div class="content">
+            <ul id="month-list-ul" class="nav-list"></ul>
+        </div>
+    </div>
+
+    <!-- 月詳細画面 -->
+    <div id="screen-month-detail" class="screen">
+        <header>
+            <button class="btn back-btn" onclick="showScreen('month-list')">一覧へ</button>
+            <h1 id="detail-month-title">--月分</h1>
+        </header>
+        <div class="content">
+            <div class="card summary">
+                <div class="total" id="detail-month-total">¥0</div>
+            </div>
+            <ul id="detail-record-ul" class="record-list"></ul>
+        </div>
+    </div>
+
+    <!-- 追加画面 -->
+    <div id="screen-add" class="screen">
+        <header>
+            <button class="btn back-btn" onclick="showScreen('home')">キャンセル</button>
+            <h1>追加</h1>
+        </header>
+        <div class="content">
+            <form id="form-add" onsubmit="submitAdd(event)">
+                <div class="form-group">
+                    <label>金額 (必須)</label>
+                    <input type="number" id="add-amount" placeholder="例: 1500" required pattern="\d*">
+                </div>
+                <div class="form-group">
+                    <label>写真 (任意)</label>
+                    <input type="file" id="add-photo" accept="image/*">
+                </div>
+                <div class="actions-bottom">
+                    <button type="submit" class="btn primary btn-large">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 記録詳細画面 -->
+    <div id="screen-record-detail" class="screen">
+        <header>
+            <button class="btn back-btn" onclick="backFromRecordDetail()">戻る</button>
+            <h1>記録詳細</h1>
+        </header>
+        <div class="content flex-col">
+            <div class="record-info">
+                <div class="date" id="rd-date"></div>
+                <div class="amount" id="rd-amount"></div>
+            </div>
+            <div id="rd-photo-container" class="photo-container"></div>
+            <div class="actions-bottom">
+                <button id="btn-show-edit" class="btn primary btn-large">修正する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 修正画面 -->
+    <div id="screen-edit" class="screen">
+        <header>
+            <button class="btn back-btn" onclick="showScreen('record-detail')">キャンセル</button>
+            <h1>修正</h1>
+        </header>
+        <div class="content flex-col-full">
+            <form id="form-edit" onsubmit="submitEdit(event)">
+                <div class="form-group">
+                    <label>金額 (必須)</label>
+                    <input type="number" id="edit-amount" required pattern="\d*">
+                </div>
+                <div class="form-group">
+                    <label>写真 (任意)</label>
+                    <input type="file" id="edit-photo" accept="image/*">
+                </div>
+                <div class="actions-bottom gap">
+                    <button type="submit" class="btn primary btn-large">保存</button>
+                </div>
+            </form>
+
+            <div class="danger-zone">
+                <button onclick="showDeleteConfirm()" class="btn danger">削除する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 削除確認画面 -->
+    <div id="screen-delete-confirm" class="screen modal">
+        <div class="modal-box">
+            <h2>確認</h2>
+            <p>この記録を削除しますか？</p>
+            <div class="modal-actions">
+                <button onclick="hideDeleteConfirm()" class="btn secondary">キャンセル</button>
+                <button onclick="executeDelete()" class="btn danger">削除する</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
